@@ -10,7 +10,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import com.jiangdongguo.ausbc.callback.ICaptureCallBack
+import com.jiangdg.ausbc.callback.ICaptureCallBack
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -65,7 +65,7 @@ class MainActivity : AppCompatActivity() {
 
         btnRec.setOnClickListener { onRecord() }
         btnPause.setOnClickListener { onPauseResume() }
-        btnStop.setOnClickListener { onStop() }
+        btnStop.setOnClickListener { stopClick() }
         btnPhoto.setOnClickListener { onPhoto() }
         btnFhd.setOnClickListener { setResolution(1920, 1080, "Full HD") }
         btn4k.setOnClickListener { setResolution(3840, 2160, "4K") }
@@ -160,7 +160,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun onStop() {
+    private fun stopClick() {
         when (st) {
             St.RECORDING -> {
                 accumulated += System.currentTimeMillis() - segStart
