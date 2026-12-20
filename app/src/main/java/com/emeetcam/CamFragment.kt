@@ -4,11 +4,14 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
-import com.jiangdongguo.ausbc.base.CameraFragment
-import com.jiangdongguo.ausbc.callback.ICaptureCallBack
-import com.jiangdongguo.ausbc.camera.bean.CameraRequest
-import com.jiangdongguo.ausbc.widget.AspectRatioTextureView
-import com.jiangdongguo.ausbc.widget.IAspectRatio
+import com.jiangdg.ausbc.CameraClient
+import com.jiangdg.ausbc.base.CameraFragment
+import com.jiangdg.ausbc.callback.ICaptureCallBack
+import com.jiangdg.ausbc.camera.CameraUvcStrategy
+import com.jiangdg.ausbc.camera.bean.CameraRequest
+import com.jiangdg.ausbc.render.env.RotateType
+import com.jiangdg.ausbc.widget.AspectRatioTextureView
+import com.jiangdg.ausbc.widget.IAspectRatio
 
 class CamFragment : CameraFragment() {
 
@@ -24,17 +27,23 @@ class CamFragment : CameraFragment() {
 
     override fun getCameraViewContainer(): ViewGroup? = previewContainer
 
-    override fun getCameraRequest(): CameraRequest {
-        return CameraRequest.Builder()
-            .setPreviewWidth(1920)
-            .setPreviewHeight(1080)
-            .setRenderMode(CameraRequest.RenderMode.OPENGL)
-            .setAspectRatioShow(true)
-            .setAudioSource(CameraRequest.AudioSource.SOURCE_AUTO)
-            .create()
+    override fun getCameraClient(): CameraClient? {
+        return CameraClient.newBuilder(requireContext())
+            .setEnableGLES(true)
+            .setRawImage(true)
+            .setCameraStrategy(CameraUvcStrategy(requireContext()))
+            .setCameraRequest(
+                CameraRequest.Builder()
+                    .setFrontCamera(false)
+                    .setPreviewWidth(1920)
+                    .setPreviewHeight(1080)
+                    .create()
+            )
+            .setDefaultRotateType(RotateType.ANGLE_0)
+            .openDebug(false)
+            .build()
     }
 
-    // Funções públicas que o app usa
     fun ready(): Boolean = isCameraOpened()
 
     fun startRec(cb: ICaptureCallBack, path: String) {
